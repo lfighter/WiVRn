@@ -71,6 +71,11 @@
 #include "solarxr_interface.h"
 #endif
 
+#if WIVRN_FEATURE_ULTIMATE_TRACKER
+#include "xrt/xrt_prober.h"
+#include "ut_interface.h"
+#endif
+
 namespace wivrn
 {
 
@@ -257,6 +262,28 @@ wivrn::wivrn_session::wivrn_session(std::unique_ptr<wivrn_connection> connection
 		solarxr_device_set_feeder_devices(static_roles.body, static_xdevs, static_xdev_count);
 	}
 	static_xdev_count += num_devs;
+#endif
+
+#if WIVRN_FEATURE_ULTIMATE_TRACKER
+	if (struct xrt_auto_prober * ut_prober = ut_create_auto_prober())
+	{
+		struct xrt_device * ut_devs[XRT_MAX_DEVICES_PER_PROBE] = {};
+		int n_ut = ut_prober->lelo_dallas_autoprobe(ut_prober, nullptr, false, nullptr, ut_devs);
+		int added = 0;
+		for (int i = 0; i < n_ut && static_xdev_count < ARRAY_SIZE(static_xdevs); ++i)
+		{
+			if (ut_devs[i])
+			{
+				static_xdevs[static_xdev_count++] = ut_devs[i];
+				++added;
+			}
+		}
+		if (added > 0)
+		{
+			U_LOG_I("WiVRn: added %d VIVE Ultimate Tracker device(s)", added);
+		}
+		ut_prober->destroy(ut_prober);
+	}
 #endif
 
 	if (roles.left >= 0)
