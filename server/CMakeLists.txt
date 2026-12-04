@@ -146,7 +146,11 @@ if (WIVRN_BUILD_SERVER)
 			utils/gpu_timestamp_pool.cpp
 		)
 	target_compile_features(wivrn-server PRIVATE cxx_std_20)
-	target_compile_definitions(wivrn-server PRIVATE VULKAN_HPP_NO_CONSTRUCTORS)
+	target_compile_definitions(wivrn-server PRIVATE
+		VULKAN_HPP_NO_CONSTRUCTORS
+		XRT_IPC_MSG_SOCK_FILENAME="${XRT_IPC_MSG_SOCK_FILENAME}"
+		XRT_IPC_SERVICE_PID_FILENAME="${XRT_IPC_SERVICE_PID_FILENAME}"
+	)
 
 	target_include_directories(wivrn-server SYSTEM PRIVATE ${monado_SOURCE_DIR}/src/xrt/compositor/)
 	target_include_directories(wivrn-server PRIVATE .)
