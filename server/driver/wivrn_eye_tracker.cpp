@@ -27,6 +27,7 @@
 
 #include "util/u_device_id.h"
 #include "util/u_logging.h"
+#include "util/u_tracking_origin.h"
 #include "utils/method.h"
 
 #include <cstdint>
@@ -63,6 +64,7 @@ wivrn_eye_tracker::wivrn_eye_tracker(wivrn_session & cnx) :
         gaze(device_id::EYE_GAZE),
         cnx(cnx)
 {
+	u_tracking_origin_init(&origin, XRT_TRACKING_TYPE_ATTACHABLE, "WiVRn Eye Tracker origin");
 }
 
 xrt_result_t wivrn_eye_tracker::update_inputs()

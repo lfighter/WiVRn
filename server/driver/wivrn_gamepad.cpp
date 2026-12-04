@@ -27,6 +27,7 @@
 #include "os/os_time.h"
 #include "util/u_device_id.h"
 #include "util/u_logging.h"
+#include "util/u_tracking_origin.h"
 #include "utils/method.h"
 
 namespace wivrn
@@ -57,6 +58,8 @@ wivrn_gamepad::wivrn_gamepad(wivrn::wivrn_session & cnx) :
         },
         cnx(&cnx)
 {
+	u_tracking_origin_init(&origin, XRT_TRACKING_TYPE_OTHER, "WiVRn Gamepad origin");
+
 	inputs_array = {};
 	inputs_staging = {};
 	inputs = inputs_array.data();

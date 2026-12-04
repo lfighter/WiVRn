@@ -28,6 +28,7 @@
 #include "util/u_device.h"
 #include "util/u_device_id.h"
 #include "util/u_logging.h"
+#include "util/u_tracking_origin.h"
 #include "utils/method.h"
 
 #include <cstdint>
@@ -93,6 +94,8 @@ wivrn_hmd::wivrn_hmd(wivrn::wivrn_session * cnx,
         presence(true, os_monotonic_get_ns()),
         cnx(cnx)
 {
+	u_tracking_origin_init(&tracking_origin, XRT_TRACKING_TYPE_OTHER, "WiVRn origin");
+
 	const auto config = configuration();
 
 	auto eye_width = info.render_eye_width;
