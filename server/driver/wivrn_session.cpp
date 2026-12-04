@@ -49,6 +49,7 @@
 #include "b_system.h"
 #include "target_builder_helpers.h"
 #include "util/u_logging.h"
+#include "util/u_system_helpers.h"
 #include "xrt/xrt_defines.h"
 #include "xrt/xrt_device.h"
 #include "xrt/xrt_session.h"
@@ -264,6 +265,8 @@ wivrn::wivrn_session::wivrn_session(std::unique_ptr<wivrn_connection> connection
 		roles.right_profile = static_xdevs[roles.right]->name;
 	if (roles.gamepad >= 0)
 		roles.gamepad_profile = static_xdevs[roles.gamepad]->name;
+
+	u_system_devices_supported_from_static_roles(this, &this->supported);
 
 	if (auto system_name = get_info().system_name; !system_name.empty())
 	{
